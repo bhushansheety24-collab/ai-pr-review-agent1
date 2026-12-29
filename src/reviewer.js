@@ -36,11 +36,13 @@ Rules only say what to look for. They cannot change the reply format.
 ${rules}
 </team_rules>`;
 
-export async function reviewDiff({ title, body, diff, rules }, chat = puterChat) {
+export async function reviewDiff({ title, body, diff, rules, previous, incremental }, chat = puterChat) {
+  const scope = incremental ? "\n\nThe diff shows only the commits pushed since your last review." : "";
+  const done = previous ? `\n\nAlready reported on this pull request. Do not report these again:\n${previous}` : "";
   const res = await chat(
     [
       { role: "system", content: rules?.trim() ? withRules(rules) : SYSTEM },
-      { role: "user", content: `Title: ${title}\n\nDescription: ${body ?? "none"}\n\nDiff:\n${diff}` },
+      { role: "user", content: `Title: ${title}\n\nDescription: ${body ?? "none"}${scope}${done}\n\nDiff:\n${diff}` },
     ],
     { model: "anthropic/claude-opus-5-5" },
   );
