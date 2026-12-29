@@ -57,6 +57,14 @@ You need Node.js 20.6 or newer, a GitHub account and a [Puter](https://puter.com
    npx smee-client -u https://smee.io/YOUR_CHANNEL -t http://localhost:3001/webhook
    ```
 
+## Tests
+
+```bash
+npm test
+```
+
+The tests use fake GitHub and model responses, so they need no keys.
+
 ## Team rules
 
 Add `.reviewrules.md` to the default branch of the repository being reviewed:

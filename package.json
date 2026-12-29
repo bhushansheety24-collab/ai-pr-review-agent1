@@ -4,7 +4,8 @@
   "description": "",
   "scripts": {
     "start": "node --env-file=.env src/server.js",
-    "login": "node scripts/login.js"
+    "login": "node scripts/login.js",
+    "test": "node --test"
   },
   "keywords": [],
   "author": "",
