@@ -2,6 +2,8 @@
 
 A GitHub App that reviews pull requests with Claude and comments on the exact lines that have problems. Teams can add their own rules in plain English.
 
+![A review comment flagging SQL injection on the affected line](review.png)
+
 ## Features
 
 - Reviews pull requests automatically when they are opened, updated or marked ready
