@@ -1,5 +1,7 @@
 # AI PR Review Agent
 
+![Tests](https://github.com/bhushansheety24-collab/ai-pr-review-agent1/actions/workflows/test.yml/badge.svg)
+
 A GitHub App that reviews pull requests with Claude and comments on the exact lines that have problems. Teams can add their own rules in plain English.
 
 ![A review comment flagging SQL injection on the affected line](review.png)
